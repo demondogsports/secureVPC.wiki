@@ -18,12 +18,12 @@ _What is a VPC? [Link](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-
 
 
 Now, explore what was created:
-VPC
-Subnets
-Route table
-NAT gateway
-Internet gateway
-Default NACL
+* VPC
+* Subnets
+* Route table
+* NAT gateway
+* Internet gateway
+* Default NACL
 
 
 _** Discussion: What is a [NACL V Security Group](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html)?_
@@ -41,10 +41,10 @@ Be sure to select your newly created VPC.
 
 
 Edit Inbound rules:
-port 22 from your IP address
-port 80 from any
-port 443 from any
-port 3389 from your IP address
+* port 22 from your IP address
+* port 80 from any
+* port 443 from any
+* port 3389 from your IP address
 
 _** Either turn off VPN / or know if you have split-tunneling, etc._
 
@@ -70,11 +70,11 @@ Launch two public Virtual Machines
 
 Edit Network settings to select -
 
-Your new VPC
-The Public subnet
-Select auto-assign public IP to “enable”
-Select existing security group - secureVPCpublic
-Accept all other defaults. 
+* Your new VPC
+* The Public subnet
+* Select auto-assign public IP to “enable”
+* Select existing security group - secureVPCpublic
+* Accept all other defaults. 
 
 <img width="704" alt="Screen Shot 2022-08-22 at 3 27 09 PM(1)" src="https://user-images.githubusercontent.com/66703306/190866781-fd2a67dc-854d-4d6a-ac0e-14858ac9e833.png">
 
