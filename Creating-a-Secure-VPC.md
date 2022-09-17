@@ -2,6 +2,7 @@ A longer example of this can be found [here](https://catalog.workshops.aws/netwo
 
 # Setting up the initial VPC
 
+
 For this example, use the us-east-1 region. 
 
 Select VPC - Create VPC - VPC and More
@@ -9,6 +10,7 @@ Select VPC - Create VPC - VPC and More
 <img width="434" alt="Screen Shot 2022-08-22 at 2 59 25 PM(1)" src="https://user-images.githubusercontent.com/66703306/190865938-21adc0a4-fb9a-47a5-a7b7-cbaeee693a2b.png">
 
 <img width="434" alt="Screen Shot 2022-08-22 at 2 59 53 PM(1)" src="https://user-images.githubusercontent.com/66703306/190866431-5e6c248f-413c-4b5e-af5e-9c6e73f30965.png">
+
 
 
 Discussion:
@@ -23,6 +25,7 @@ NAT gateway
 Internet gateway
 Default NACL
 
+
 Discussion:
 What is a [NACL V Security Group](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html)?
 
@@ -32,50 +35,56 @@ What is a [NACL V Security Group](https://docs.aws.amazon.com/vpc/latest/usergui
 
 # Define Security Groups
 
+Create: secureVPC-public
+Be sure to select your newly created VPC. 
+
+<img width="633" alt="Screen Shot 2022-08-22 at 3 06 00 PM(1)" src="https://user-images.githubusercontent.com/66703306/190866506-e37eb560-d705-4570-8947-30c5e34b4b8f.png">
 
 
-[Image: Screen Shot 2022-08-22 at 2.59.25 PM.png]
-secureVPC-public
-Be sure to select your newly created VPC
-[Image: Screen Shot 2022-08-22 at 3.06.00 PM.png]Edit Inbound rules:
-port 22 from your IP addr
+Edit Inbound rules:
+port 22 from your IP address
 port 80 from any
 port 443 from any
-port 3389 from your IP addr
+port 3389 from your IP address
 
-** Be sure you are not on VPN and / or know if you have split-tunneling, etc. 
+** Either turn off VPN / or know if you have split-tunneling, etc. 
 
-Copy to a new security group named secureVPCprivate.
+Copy this security group to a new security group named secureVPCprivate.
 
 Delete the all traffic rule in Inbound. 
-For all other inbound and outbound rules, delete the ip addresses, start typing in sg - and select the public security group. 
+For all other inbound and outbound rules, delete the IP addresses, start typing in sg - and select the public security group. 
 
-Discussion - what this means. 
+Discussion - what does this [mean](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html)?
 
-Launch EC2 Instances
+For later - how to [visualize](https://aws.amazon.com/blogs/security/how-to-optimize-and-visualize-your-security-groups/) your Security Groups. 
+
+# Launch EC2 Instances
 
 
-Launch two public VMs
-[Image: Screen Shot 2022-08-22 at 3.25.37 PM.png]
+Launch two public Virtual Machines
 
-[Image: Screen Shot 2022-08-22 at 3.24.55 PM.png]
+<img width="597" alt="Screen Shot 2022-08-22 at 3 25 37 PM(1)" src="https://user-images.githubusercontent.com/66703306/190866708-c343f559-cc6a-4f1d-80a7-cb1de448d59d.png">
+
+<img width="595" alt="Screen Shot 2022-08-22 at 3 24 55 PM(1)" src="https://user-images.githubusercontent.com/66703306/190866733-fc95f09a-6cbc-4706-967c-5223cde89415.png">
+
 
 Edit Network settings to select -
 
 Your new VPC
-the Public subnet
+The Public subnet
 Select auto-assign public IP to “enable”
 Select existing security group - secureVPCpublic
-accept all other defaults. 
-[Image: Screen Shot 2022-08-22 at 3.30.18 PM.png]
-[Image: Screen Shot 2022-08-22 at 3.27.09 PM.png]View instances. Leave one named webserver, change the other to “jump box”. 
+Accept all other defaults. 
 
-Launch one private VM
+<img width="704" alt="Screen Shot 2022-08-22 at 3 27 09 PM(1)" src="https://user-images.githubusercontent.com/66703306/190866781-fd2a67dc-854d-4d6a-ac0e-14858ac9e833.png">
+
+
+View instances. 
+Leave one named webserver, change the other to “jump box” or another identifier. 
+
+Now, launch one private Virtual Machine
 
 Use the same AMI and default instance types. 
-
-
-
 
 In Network settings, select your VPC, then the private subnet. Disable auto-assign public IP.
 
@@ -83,7 +92,10 @@ Select the private security group.
 
 Accept all other defaults and launch. 
 
-Connecting to our public EC2 instances
+<img width="704" alt="Screen Shot 2022-08-22 at 3 30 18 PM(1)" src="https://user-images.githubusercontent.com/66703306/190866849-451655b9-5e8d-48c6-8c0c-3747ac68b823.png">
+
+
+# Connecting to our public EC2 instances
 
 Open the jump box instance and note the external IP address. 
 
@@ -99,7 +111,7 @@ Now connect to your web server via SSH and verify connection.
 
 Look at your private server and note the internal IP address. 
 
-Can you ping it from the jump box? Why or why not?
+Discussion: Can you ping it from the jump box? Why or why not?
 
 Connecting to our private EC2 instance
 
@@ -111,24 +123,29 @@ From your jump box, run the command to SSH to the private IP address of the priv
 
 Try to curl [google.com](http://google.com/) (http://google.com/) - what happens? Why?
 
-Allowing outbound traffic via NAT
+# Allowing outbound traffic via NAT (Network Address Translation)
 
 Adjust the outbound rules for the private security group to allow all traffic out to any IP address and test again. 
 
 Discussion - is this the best way to do this? 
 
-Configuring Network ACLs
+# Configuring Network ACL (Access Control List)
 
 Edit the default NACL for this VPC as follows (delete the existing allow all rule):
 
-[Image: Screen Shot 2022-08-22 at 3.55.18 PM.png]Test from your jump box: curl [google.com](http://google.com/) (http://google.com/)
+<img width="1343" alt="Screen Shot 2022-08-22 at 3 55 18 PM(1)" src="https://user-images.githubusercontent.com/66703306/190866978-e6907782-44d4-468b-a2d6-e9da9c6af1d0.png">
+
+
+Test from your jump box: curl [google.com](http://google.com/) (http://google.com/)
+
 What happened?
 
 NACLS are stateful. We need to make another change. What is it?
 
+Hint: Ephemeral ports!
 
-Wrap-up and Rabbit Holes
+# Wrap-up and Rabbit Holes
 
 Reachability Analyzer
 
-SSM and VPC endpoints (uses 443).
+[SSM and VPC endpoints](https://aws.amazon.com/premiumsupport/knowledge-center/ec2-systems-manager-vpc-endpoints/) using port 443.
