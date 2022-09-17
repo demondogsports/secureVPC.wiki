@@ -12,6 +12,7 @@ Select VPC - Create VPC - VPC and More
 
 
 
+
 _** Discussion:_
 _What is a VPC? [Link](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)_
 
@@ -25,8 +26,7 @@ Internet gateway
 Default NACL
 
 
-_** Discussion:_
-_What is a [NACL V Security Group](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html)?_
+_** Discussion: What is a [NACL V Security Group](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html)?_
 
 <img width="690" alt="Screen Shot 2022-09-17 at 12 16 53 PM" src="https://user-images.githubusercontent.com/66703306/190866400-3ed06279-9915-4c42-ab11-202d3a16e081.png">
 
@@ -46,7 +46,7 @@ port 80 from any
 port 443 from any
 port 3389 from your IP address
 
-_** Either turn off VPN / or know if you have split-tunneling, etc. _
+_** Either turn off VPN / or know if you have split-tunneling, etc._
 
 Copy this security group to a new security group named secureVPCprivate.
 
@@ -55,7 +55,7 @@ For all other inbound and outbound rules, delete the IP addresses, start typing 
 
 _** Discussion - what does this [mean](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html)?_
 
-_For later - how to [visualize](https://aws.amazon.com/blogs/security/how-to-optimize-and-visualize-your-security-groups/) your Security Groups. _
+_For later - how to [visualize](https://aws.amazon.com/blogs/security/how-to-optimize-and-visualize-your-security-groups/) your Security Groups._
 
 
 # Launch EC2 Instances
