@@ -2,7 +2,6 @@ A longer example of this can be found [here](https://catalog.workshops.aws/netwo
 
 # Setting up the initial VPC
 
-
 For this example, use the us-east-1 region. 
 
 Select VPC - Create VPC - VPC and More
@@ -13,8 +12,8 @@ Select VPC - Create VPC - VPC and More
 
 
 
-** Discussion:
-What is a VPC? [Link](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
+_** Discussion:_
+_What is a VPC? [Link](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)_
 
 
 Now, explore what was created:
@@ -26,8 +25,8 @@ Internet gateway
 Default NACL
 
 
-Discussion:
-What is a [NACL V Security Group](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html)?
+_** Discussion:_
+_What is a [NACL V Security Group](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html)?_
 
 <img width="690" alt="Screen Shot 2022-09-17 at 12 16 53 PM" src="https://user-images.githubusercontent.com/66703306/190866400-3ed06279-9915-4c42-ab11-202d3a16e081.png">
 
@@ -47,16 +46,17 @@ port 80 from any
 port 443 from any
 port 3389 from your IP address
 
-** Either turn off VPN / or know if you have split-tunneling, etc. 
+_** Either turn off VPN / or know if you have split-tunneling, etc. _
 
 Copy this security group to a new security group named secureVPCprivate.
 
 Delete the all traffic rule in Inbound. 
 For all other inbound and outbound rules, delete the IP addresses, start typing in sg - and select the public security group. 
 
-Discussion - what does this [mean](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html)?
+_** Discussion - what does this [mean](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html)?_
 
-For later - how to [visualize](https://aws.amazon.com/blogs/security/how-to-optimize-and-visualize-your-security-groups/) your Security Groups. 
+_For later - how to [visualize](https://aws.amazon.com/blogs/security/how-to-optimize-and-visualize-your-security-groups/) your Security Groups. _
+
 
 # Launch EC2 Instances
 
@@ -105,13 +105,13 @@ Connect to the EC2 via SSH (hint: check the connect page on the instance if you 
 
 In another terminal window, first try to ping the IP address of your web server. 
 
-Discussion: what should happen? Did it?
+_** Discussion: what should happen? Did it?_
 
 Now connect to your web server via SSH and verify connection. 
 
 Look at your private server and note the internal IP address. 
 
-Discussion: Can you ping it from the jump box? Why or why not?
+_** Discussion: Can you ping it from the jump box? Why or why not?_
 
 Connecting to our private EC2 instance
 
@@ -121,13 +121,13 @@ scp -i mysecurevpc.pem ./mysecurevpc.pem ec2-user@<ip_addr>:
 
 From your jump box, run the command to SSH to the private IP address of the private server. 
 
-Try to curl [google.com](http://google.com/) (http://google.com/) - what happens? Why?
+_** Try to curl [google.com](http://google.com/) (http://google.com/) - what happens? Why?_
 
 # Allowing outbound traffic via NAT (Network Address Translation)
 
 Adjust the outbound rules for the private security group to allow all traffic out to any IP address and test again. 
 
-Discussion - is this the best way to do this? 
+_** Discussion - is this the best way to do this? _
 
 # Configuring Network ACL (Access Control List)
 
@@ -136,13 +136,12 @@ Edit the default NACL for this VPC as follows (delete the existing allow all rul
 <img width="1343" alt="Screen Shot 2022-08-22 at 3 55 18 PM(1)" src="https://user-images.githubusercontent.com/66703306/190866978-e6907782-44d4-468b-a2d6-e9da9c6af1d0.png">
 
 
-Test from your jump box: curl [google.com](http://google.com/) (http://google.com/)
-
-What happened?
+_** Test from your jump box: curl [google.com](http://google.com/) (http://google.com/)_
+_What happened?_
 
 NACLS are stateful. We need to make another change. What is it?
 
-Hint: Ephemeral ports!
+_Hint: Ephemeral ports!_
 
 # Wrap-up and Rabbit Holes
 
