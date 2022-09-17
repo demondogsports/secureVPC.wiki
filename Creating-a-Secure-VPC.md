@@ -13,7 +13,7 @@ Select VPC - Create VPC - VPC and More
 
 
 
-Discussion:
+** Discussion:
 What is a VPC? [Link](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
 
 
